@@ -16,8 +16,10 @@ double Calculator::getResult() {
 
 void Calculator::calculate() {
 
-    std::vector<Token> equation_v = toTokens(toElements(equation));
+    std::vector<Token> equation_v = toTokens(toElements());
     convNegNum(equation_v);
+
+    // for (const Token e : equation_v) printToken(e);
 
     if (!isValid(equation_v)) {
         std::cerr << "Error: Equation not valid\n";
@@ -70,7 +72,7 @@ std::vector<std::string> Calculator::toElements() {
 std::vector<Calculator::Token> Calculator::toTokens(const std::vector<std::string> &equation_v) {
     std::vector<Token> tokenEquation_v;
     for (const std::string &e : equation_v) {
-        if ((int)e.size() > 1 && isDigit(e[0])) tokenEquation_v.push_back(Token(num, std::stod(e)));
+        if ((int)e.size() >= 1 && isDigit(e[0])) tokenEquation_v.push_back(Token(num, std::stod(e)));
         else if (e == "(") tokenEquation_v.push_back(Token(obr));
         else if (e == ")") tokenEquation_v.push_back(Token(cbr));
         else if (e == "+") tokenEquation_v.push_back(Token(add));
@@ -112,7 +114,6 @@ bool Calculator::isValid(const std::vector<Token> &equation_v) {
     int openBrackets = 0;
     bool expectsOp = false;
     bool expectsNum = true;
-    bool canPlaceNeg = true;
     bool expectsOpenBracket = false;
     bool expectsNumThenOpenBracket = false;
 
@@ -123,7 +124,6 @@ bool Calculator::isValid(const std::vector<Token> &equation_v) {
             if (expectsOp && !expectsOpenBracket) return false;
             expectsOp = false;
             expectsNum = true;
-            canPlaceNeg = true;
 
             expectsOpenBracket = false;
             if (expectsNumThenOpenBracket) return false;
@@ -135,15 +135,12 @@ bool Calculator::isValid(const std::vector<Token> &equation_v) {
             if (expectsNum) return false;
             expectsOp = true;
             expectsNum = false;
-            canPlaceNeg = false;
 
             if (expectsOpenBracket) return false;
             if (expectsNumThenOpenBracket) return false;
 
         } else if (isOp(e.type)) {
-            if (expectsNum && (e.type != sub || e.type == sub && !canPlaceNeg)) return false;
-            else if (e.type == sub && expectsNum && canPlaceNeg) canPlaceNeg = false;
-            else canPlaceNeg = true;
+            if (expectsNum) return false;
             expectsNum = true;
             expectsOp = false;
 
@@ -154,7 +151,6 @@ bool Calculator::isValid(const std::vector<Token> &equation_v) {
             if (expectsOp) return false;
             expectsOp = true;
             expectsNum = false;
-            canPlaceNeg = false;
 
             if (expectsOpenBracket) return false;
             if (expectsNumThenOpenBracket) expectsOpenBracket = true;
@@ -164,7 +160,6 @@ bool Calculator::isValid(const std::vector<Token> &equation_v) {
             if (expectsOp) return false;
             expectsOp = false;
             expectsNum = true;
-            canPlaceNeg = true;
 
             expectsNumThenOpenBracket = true;
 
@@ -178,6 +173,15 @@ bool Calculator::isValid(const std::vector<Token> &equation_v) {
             if (expectsOp) return false;
             expectsOp = true;
             expectsNum = false;
+
+        } else if (e.type == neg) {
+            if (expectsOp) return false;
+            expectsOp = false;
+            expectsNum = true;
+
+            if (expectsOpenBracket) return false;
+            if (expectsNumThenOpenBracket) return false;
+
         } else {
             return false;
         }
@@ -198,7 +202,7 @@ Calculator::Node *Calculator::buildExpressionTree(const std::vector<Token> &equa
             o_st.push(e.type);
 
         } else if (isOp(e.type)) {
-            while (!o_st.empty() && isOp(o_st.top()) &&
+            while (!o_st.empty() && (isOp(o_st.top()) || isAdvOp(o_st.top()) || o_st.top() == neg) &&
                    (opPrec(e.type) <= opPrec(o_st.top()))) {
                 buildNode(o_st, n_st);
             }
@@ -208,7 +212,7 @@ Calculator::Node *Calculator::buildExpressionTree(const std::vector<Token> &equa
             Node *newNode = new Node(e);
             n_st.push(newNode);
 
-        } else if (isAdvOp(e.type)) {
+        } else if (isAdvOp(e.type) || e.type == neg) {
             o_st.push(e.type);
 
         } else if (e.type == cbr) {
@@ -254,9 +258,9 @@ void Calculator::buildNode(std::stack<TokenType> &o_st, std::stack<Node *> &n_st
 }
 
 double Calculator::evaluateTree(Node *node) {
-    if (node->left == nullptr && node->right == nullptr) {        // is leaf
-        if (node->t.type == var) return getVar(node->t.variable); // get value from variable
-        else if (node->t.type == num) return node->t.number;
+    if (node->left == nullptr && node->right == nullptr) {         // is leaf
+        if (node->t.type == var) return getVar(*node->t.variable); // get value from variable
+        else if (node->t.type == num) return *node->t.number;
         else {
             std::cout << "Error: Leaf not Var or Num\n";
             return NAN;
@@ -268,6 +272,7 @@ double Calculator::evaluateTree(Node *node) {
         return solve(node->t.type, evaluateTree(node->left), evaluateTree(node->right));
     }
 }
+
 
 double Calculator::solve(TokenType op, double n1, double n2) {
     if (op == add) return n1 + n2;
@@ -288,7 +293,8 @@ double Calculator::solve(TokenType op, double n1, double n2) {
 }
 
 double Calculator::solve(TokenType op, double n) {
-    if (op == ln) return std::log(n);
+    if (op == neg) return -n;
+    else if (op == ln) return std::log(n);
     else if (op == log) return std::log10(n);
     else if (op == sin) return std::sin(n);
     else if (op == cos) return std::cos(n);
@@ -336,6 +342,7 @@ int Calculator::opPrec(TokenType op) {
     else if (op == mul || op == dev) return 2;
     else if (op == pow) return 3;
     else if (isAdvOp(op)) return 100;
+    else if (op == neg) return 101;
     else return -1;
 }
 bool Calculator::isUnaryOp(TokenType op) {
@@ -360,3 +367,68 @@ std::string Calculator::getNumber(int &i) {
 
 bool Calculator::isVar(std::string str) { return false; }
 double Calculator::getVar(std::string var) { return NAN; }
+
+void Calculator::printToken(Token e) {
+    std::cout << " (";
+    switch (e.type) {
+    case num:
+        std::cout << "num";
+        break;
+    case neg:
+        std::cout << "neg";
+        break;
+    case obr:
+        std::cout << "obr";
+        break;
+    case cbr:
+        std::cout << "cbr";
+        break;
+    case add:
+        std::cout << "add";
+        break;
+    case sub:
+        std::cout << "sub";
+        break;
+    case mul:
+        std::cout << "mul";
+        break;
+    case dev:
+        std::cout << "dev";
+        break;
+    case pow:
+        std::cout << "pow";
+        break;
+    case sqrt:
+        std::cout << "sqrt";
+        break;
+    case ln:
+        std::cout << "ln";
+        break;
+    case log:
+        std::cout << "log";
+        break;
+    case logb:
+        std::cout << "logb";
+        break;
+    case sin:
+        std::cout << "sin";
+        break;
+    case cos:
+        std::cout << "cos";
+        break;
+    case tan:
+        std::cout << "tan";
+        break;
+    case var:
+        std::cout << "var";
+        break;
+    case invalid:
+        std::cout << "invalid";
+        break;
+    }
+    std::cout << ")";
+
+    if (e.type == num && e.number) std::cout << " -> " << *e.number;
+    if (e.type == var && e.variable) std::cout << " -> " << *e.variable;
+    std::cout << "\n";
+}

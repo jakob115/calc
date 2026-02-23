@@ -6,7 +6,8 @@
 
 int main() {
 
-    std::string equation = "-1 --(-12) --13 +-1 -3";
+    std::string equation = "";
+    std::cin >> equation;
     Calculator calc;
     calc.giveEquation(equation);
     calc.calculate();

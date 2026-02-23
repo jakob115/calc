@@ -7,7 +7,7 @@
 
 class Calculator {
 
-  public:
+  private:
     enum TokenType {
         num,
         neg,
@@ -29,6 +29,7 @@ class Calculator {
 
         invalid
     };
+
     struct Token {
         TokenType type = invalid;
         std::optional<double> number = std::nullopt;
@@ -96,6 +97,7 @@ class Calculator {
     void buildNode(std::stack<TokenType> &o_st, std::stack<Node *> &n_st);
     double solve(TokenType op, double n1, double n2);
     double solve(TokenType op, double n);
+    void printToken(Token e);
 
   public:
     void giveEquation(std::string equation);
