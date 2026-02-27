@@ -9,5 +9,5 @@ app:
 
 calculator:
 - variables implementation
-- FIX: minus seems to not work
+- add new class Lexer
 - exponant of a negative number will do: -3^12 -> (-3)^12 instead of -(3^12)
