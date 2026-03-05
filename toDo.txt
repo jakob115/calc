@@ -1,0 +1,13 @@
+UI:
+- display previus equations and answers
+- improve ui
+
+app:
+- save function
+- variable implementation
+- move between previus with up and down arrows
+
+calculator:
+- variables implementation
+- add new class Lexer
+- exponant of a negative number will do: -3^12 -> (-3)^12 instead of -(3^12)
