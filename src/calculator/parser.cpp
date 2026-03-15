@@ -1,12 +1,11 @@
 #include "parser.h"
 
-#include "token.h"
 #include "node.h"
+#include "token.h"
 
 #include <iostream>
-#include <string>
-#include <vector>
 #include <stack>
+#include <vector>
 
 
 
@@ -28,7 +27,7 @@ bool Parser::isValid(const std::vector<Token> &equation_v) {
     bool expectsNumThenOpenBracket = false;
 
     for (const Token &e : equation_v) {
-        if (e.type == obr) {
+        if (e.type == tt_obr) {
             openBrackets++;
 
             if (expectsOp && !expectsOpenBracket) return false;
@@ -38,7 +37,7 @@ bool Parser::isValid(const std::vector<Token> &equation_v) {
             expectsOpenBracket = false;
             if (expectsNumThenOpenBracket) return false;
 
-        } else if (e.type == cbr) {
+        } else if (e.type == tt_cbr) {
             if (openBrackets <= 0) return false;
             openBrackets--;
 
@@ -57,7 +56,7 @@ bool Parser::isValid(const std::vector<Token> &equation_v) {
             if (expectsOpenBracket) return false;
             if (expectsNumThenOpenBracket) return false;
 
-        } else if (e.type == num || e.type == var) {
+        } else if (e.type == tt_num || e.type == tt_var) {
             if (expectsOp) return false;
             expectsOp = true;
             expectsNum = false;
@@ -66,7 +65,7 @@ bool Parser::isValid(const std::vector<Token> &equation_v) {
             if (expectsNumThenOpenBracket) expectsOpenBracket = true;
             expectsNumThenOpenBracket = false;
 
-        } else if (e.type == logb) { // <e>_n()
+        } else if (e.type == tt_logb) { // <e>_n()
             if (expectsOp) return false;
             expectsOp = false;
             expectsNum = true;
@@ -84,7 +83,7 @@ bool Parser::isValid(const std::vector<Token> &equation_v) {
             expectsOp = true;
             expectsNum = false;
 
-        } else if (e.type == neg) {
+        } else if (e.type == tt_neg) {
             if (expectsOp) return false;
             expectsOp = false;
             expectsNum = true;
@@ -108,25 +107,25 @@ Node *Parser::buildExpressionTree(const std::vector<Token> &equation_v) {
 
 
     for (const Token &e : equation_v) {
-        if (e.type == obr) {
+        if (e.type == tt_obr) {
             o_st.push(e.type);
 
         } else if (isOp(e.type)) {
-            while (!o_st.empty() && (isOp(o_st.top()) || isAdvOp(o_st.top()) || o_st.top() == neg) &&
+            while (!o_st.empty() && (isOp(o_st.top()) || isAdvOp(o_st.top()) || o_st.top() == tt_neg) &&
                    (opPrec(e.type) <= opPrec(o_st.top()))) {
                 buildNode(o_st, n_st);
             }
             o_st.push(e.type);
 
-        } else if (e.type == num || e.type == var) {
+        } else if (e.type == tt_num || e.type == tt_var) {
             Node *newNode = new Node(e);
             n_st.push(newNode);
 
-        } else if (isAdvOp(e.type) || e.type == neg) {
+        } else if (isAdvOp(e.type) || e.type == tt_neg) {
             o_st.push(e.type);
 
-        } else if (e.type == cbr) {
-            while (!o_st.empty() && o_st.top() != obr) {
+        } else if (e.type == tt_cbr) {
+            while (!o_st.empty() && o_st.top() != tt_obr) {
                 buildNode(o_st, n_st);
             }
             o_st.pop();
@@ -167,18 +166,24 @@ void Parser::buildNode(std::stack<TokenType> &o_st, std::stack<Node *> &n_st) {
 }
 
 // Util functions
-int Parser::opPrec(std::string op) {
-    if (op == "+" || op == "-") return 1;
-    else if (op == "*" || op == "/") return 2;
-    else if (op == "^") return 3;
+
+int Parser::opPrec(TokenType op) {
+    if (op == tt_add || op == tt_sub) return 1;
+    else if (op == tt_mul || op == tt_dev) return 2;
+    else if (op == tt_pow) return 3;
     else if (isAdvOp(op)) return 100;
+    else if (op == tt_neg) return 101;
     else return -1;
 }
-int Parser::opPrec(TokenType op) {
-    if (op == add || op == sub) return 1;
-    else if (op == mul || op == dev) return 2;
-    else if (op == pow) return 3;
-    else if (isAdvOp(op)) return 100;
-    else if (op == neg) return 101;
-    else return -1;
+bool Parser::isOp(TokenType op) {
+    return op == tt_add || op == tt_sub || op == tt_mul || op == tt_dev || op == tt_pow;
+}
+bool Parser::isAdvOp(TokenType op) {
+    return op == tt_ln || op == tt_log || op == tt_logb || op == tt_sin || op == tt_cos || op == tt_tan || op == tt_qrt;
+}
+bool Parser::isUnaryOp(TokenType op) {
+    return op == tt_neg || op == tt_sqrt || op == tt_ln || op == tt_log || op == tt_sin || op == tt_cos || op == tt_tan;
+}
+bool Parser::isBinaryOp(TokenType op) {
+    return op == tt_add || op == tt_sub || op == tt_mul || op == tt_dev || op == tt_pow || op == tt_logb;
 }

@@ -3,7 +3,7 @@
 #include "token.h"
 
 struct Node {
-    Token t = Token(invalid);
+    Token t = Token(tt_invalid);
     Node *left = nullptr;
     Node *right = nullptr;
 

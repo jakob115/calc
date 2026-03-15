@@ -1,11 +1,11 @@
 #pragma once
 
-#include "token.h"
 #include "node.h"
+#include "token.h"
 
 #include <iostream>
-#include <vector>
 #include <stack>
+#include <vector>
 
 class Parser {
 
@@ -15,6 +15,10 @@ class Parser {
     void buildNode(std::stack<TokenType> &o_st, std::stack<Node *> &n_st);
 
     // Util functions
+    bool isOp(TokenType tt);
+    bool isAdvOp(TokenType tt);
+    bool isUnaryOp(TokenType op);
+    bool isBinaryOp(TokenType op);
     int opPrec(std::string op);
     int opPrec(TokenType tt);
 

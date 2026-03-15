@@ -2,7 +2,6 @@
 
 #include "token.h"
 
-#include <iostream>
 #include <vector>
 
 std::vector<Token> Lexer::tokenize(const std::string &equation) {
@@ -45,22 +44,22 @@ std::vector<std::string> Lexer::toElements(const std::string &equation) {
 std::vector<Token> Lexer::toTokens(const std::vector<std::string> &equation_v) {
     std::vector<Token> tokenEquation_v;
     for (const std::string &e : equation_v) {
-        if ((int)e.size() >= 1 && isDigit(e[0])) tokenEquation_v.push_back(Token(num, std::stod(e)));
-        else if (e == "(") tokenEquation_v.push_back(Token(obr));
-        else if (e == ")") tokenEquation_v.push_back(Token(cbr));
-        else if (e == "+") tokenEquation_v.push_back(Token(add));
-        else if (e == "-") tokenEquation_v.push_back(Token(sub));
-        else if (e == "*") tokenEquation_v.push_back(Token(mul));
-        else if (e == "/") tokenEquation_v.push_back(Token(dev));
-        else if (e == "^") tokenEquation_v.push_back(Token(pow));
-        else if (e == "sqrt") tokenEquation_v.push_back(Token(sqrt));
-        else if (e == "ln") tokenEquation_v.push_back(Token(ln));
-        else if (e == "log") tokenEquation_v.push_back(Token(log));
-        else if (e == "log_") tokenEquation_v.push_back(Token(logb));
-        else if (e == "sin") tokenEquation_v.push_back(Token(sin));
-        else if (e == "cos") tokenEquation_v.push_back(Token(cos));
-        else if (e == "tan") tokenEquation_v.push_back(Token(tan));
-        else tokenEquation_v.push_back(Token(invalid));
+        if ((int)e.size() >= 1 && isDigit(e[0])) tokenEquation_v.push_back(Token(tt_num, std::stod(e)));
+        else if (e == "(") tokenEquation_v.push_back(Token(tt_obr));
+        else if (e == ")") tokenEquation_v.push_back(Token(tt_cbr));
+        else if (e == "+") tokenEquation_v.push_back(Token(tt_add));
+        else if (e == "-") tokenEquation_v.push_back(Token(tt_sub));
+        else if (e == "*") tokenEquation_v.push_back(Token(tt_mul));
+        else if (e == "/") tokenEquation_v.push_back(Token(tt_dev));
+        else if (e == "^") tokenEquation_v.push_back(Token(tt_pow));
+        else if (e == "sqrt") tokenEquation_v.push_back(Token(tt_sqrt));
+        else if (e == "ln") tokenEquation_v.push_back(Token(tt_ln));
+        else if (e == "log") tokenEquation_v.push_back(Token(tt_log));
+        else if (e == "log_") tokenEquation_v.push_back(Token(tt_logb));
+        else if (e == "sin") tokenEquation_v.push_back(Token(tt_sin));
+        else if (e == "cos") tokenEquation_v.push_back(Token(tt_cos));
+        else if (e == "tan") tokenEquation_v.push_back(Token(tt_tan));
+        else tokenEquation_v.push_back(Token(tt_invalid));
     }
 
     convNegNum(tokenEquation_v);
@@ -70,14 +69,14 @@ std::vector<Token> Lexer::toTokens(const std::vector<std::string> &equation_v) {
 void Lexer::convNegNum(std::vector<Token> &equation_v) {
     bool expectsNum = true;
     for (Token &e : equation_v) {
-        if (e.type == sub && expectsNum) {
-            e.type = neg;
+        if (e.type == tt_sub && expectsNum) {
+            e.type = tt_neg;
             expectsNum = true;
 
-        } else if (e.type == num || e.type == cbr || e.type == var) {
+        } else if (e.type == tt_num || e.type == tt_cbr || e.type == tt_var) {
             expectsNum = false;
 
-        } else if (isOp(e.type) || e.type == obr || isAdvOp(e.type)) {
+        } else if (isOp(e.type) || e.type == tt_obr || isAdvOp(e.type)) {
             expectsNum = true;
         }
     }
@@ -92,7 +91,7 @@ bool Lexer::isOp(std::string op) {
     return op == "+" || op == "-" || op == "*" || op == "/" || op == "^";
 }
 bool Lexer::isOp(TokenType op) {
-    return op == add || op == sub || op == mul || op == dev || op == pow;
+    return op == tt_add || op == tt_sub || op == tt_mul || op == tt_dev || op == tt_pow;
 }
 bool Lexer::isOp(char op) {
     return op == '+' || op == '-' || op == '*' || op == '/' || op == '^';
@@ -101,7 +100,7 @@ bool Lexer::isAdvOp(std::string op) {
     return op == "ln" || op == "log" || op == "log_" || op == "sin" || op == "cos" || op == "tan" || op == "sqrt";
 }
 bool Lexer::isAdvOp(TokenType op) {
-    return op == ln || op == log || op == logb || op == sin || op == cos || op == tan || op == sqrt;
+    return op == tt_ln || op == tt_log || op == tt_logb || op == tt_sin || op == tt_cos || op == tt_tan || op == tt_qrt;
 }
 std::string Lexer::getNumber(int &i, const std::string &equation) {
     std::string num;

@@ -11,9 +11,9 @@ double Evaluator::evaluate(Node *node) {
 }
 
 double Evaluator::evaluateTree(Node *node) {
-    if (node->left == nullptr && node->right == nullptr) {         // is leaf
-        if (node->t.type == var) return getVar(*node->t.variable); // get value from variable
-        else if (node->t.type == num) return *node->t.number;
+    if (node->left == nullptr && node->right == nullptr) {            // is leaf
+        if (node->t.type == tt_var) return getVar(*node->t.variable); // get value from variable
+        else if (node->t.type == tt_num) return *node->t.number;
         else {
             std::cout << "Error: Leaf not Var or Num\n";
             return NAN;
@@ -28,16 +28,16 @@ double Evaluator::evaluateTree(Node *node) {
 
 
 double Evaluator::solve(TokenType op, double n1, double n2) {
-    if (op == add) return n1 + n2;
-    else if (op == sub) return n1 - n2;
-    else if (op == mul) return n1 * n2;
-    else if (op == dev)
+    if (op == tt_add) return n1 + n2;
+    else if (op == tt_sub) return n1 - n2;
+    else if (op == tt_mul) return n1 * n2;
+    else if (op == tt_dev)
         if (n2 == 0.0f) {
             std::cerr << "Error: Division by 0\n";
             return NAN;
         } else return n1 / n2;
-    else if (op == pow) return std::pow(n1, n2);
-    else if (op == logb)
+    else if (op == tt_pow) return std::pow(n1, n2);
+    else if (op == tt_logb)
         if (n2 == 1.0f) {
             std::cerr << "Error: Division by 0\n";
             return NAN;
@@ -46,22 +46,22 @@ double Evaluator::solve(TokenType op, double n1, double n2) {
 }
 
 double Evaluator::solve(TokenType op, double n) {
-    if (op == neg) return -n;
-    else if (op == ln) return std::log(n);
-    else if (op == log) return std::log10(n);
-    else if (op == sin) return std::sin(n);
-    else if (op == cos) return std::cos(n);
-    else if (op == tan) return std::tan(n);
-    else if (op == sqrt) return std::sqrt(n);
+    if (op == tt_neg) return -n;
+    else if (op == tt_ln) return std::log(n);
+    else if (op == tt_log) return std::log10(n);
+    else if (op == tt_sin) return std::sin(n);
+    else if (op == tt_cos) return std::cos(n);
+    else if (op == tt_tan) return std::tan(n);
+    else if (op == tt_sqrt) return std::sqrt(n);
     else return NAN;
 }
 
 
 // Util functions
 bool Evaluator::isUnaryOp(TokenType op) {
-    return op == neg || op == sqrt || op == ln || op == log || op == sin || op == cos || op == tan;
+    return op == tt_neg || op == tt_sqrt || op == tt_ln || op == tt_log || op == tt_sin || op == tt_cos || op == tt_tan;
 }
 bool Evaluator::isBinaryOp(TokenType op) {
-    return op == add || op == sub || op == mul || op == dev || op == pow || op == logb;
+    return op == tt_add || op == tt_sub || op == tt_mul || op == tt_dev || op == tt_pow || op == tt_logb;
 }
 double Evaluator::getVar(std::string var) { return NAN; }
