@@ -100,7 +100,7 @@ bool Lexer::isAdvOp(std::string op) {
     return op == "ln" || op == "log" || op == "log_" || op == "sin" || op == "cos" || op == "tan" || op == "sqrt";
 }
 bool Lexer::isAdvOp(TokenType op) {
-    return op == tt_ln || op == tt_log || op == tt_logb || op == tt_sin || op == tt_cos || op == tt_tan || op == tt_qrt;
+    return op == tt_ln || op == tt_log || op == tt_logb || op == tt_sin || op == tt_cos || op == tt_tan || op == tt_sqrt;
 }
 std::string Lexer::getNumber(int &i, const std::string &equation) {
     std::string num;

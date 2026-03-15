@@ -179,7 +179,7 @@ bool Parser::isOp(TokenType op) {
     return op == tt_add || op == tt_sub || op == tt_mul || op == tt_dev || op == tt_pow;
 }
 bool Parser::isAdvOp(TokenType op) {
-    return op == tt_ln || op == tt_log || op == tt_logb || op == tt_sin || op == tt_cos || op == tt_tan || op == tt_qrt;
+    return op == tt_ln || op == tt_log || op == tt_logb || op == tt_sin || op == tt_cos || op == tt_tan || op == tt_sqrt;
 }
 bool Parser::isUnaryOp(TokenType op) {
     return op == tt_neg || op == tt_sqrt || op == tt_ln || op == tt_log || op == tt_sin || op == tt_cos || op == tt_tan;

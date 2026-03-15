@@ -1,0 +1,6 @@
+Equation: 123+123 | Result: 246
+Equation: 123+123 | Result: 246
+Equation: 123+123-123 | Result: 123
+Equation: 123-123 | Result: 0
+Equation: 123-111 | Result: 12
+Equation: 2*2 | Result: 4

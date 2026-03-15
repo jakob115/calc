@@ -1,5 +1,5 @@
 #include "calculatorApp.h"
-#include "calculator.h"
+#include "../calculator/calculator.h"
 
 #include <chrono>
 #include <fstream>

@@ -1,11 +1,17 @@
 CXX = g++ 
 CXXFLAGS = -std=c++20 -Wall 
 
-INCLUDES = -I/usr/include/raylib 
+INCLUDES = -Iinclude -Isrc/app -Isrc/calculator
 LIBRARY = -lraylib -lm -lpthread -ldl -lX11 
 
-SRC = main.cpp calculatorApp.cpp calculator.cpp
-OUT = app 
+SRC = src/main.cpp \
+	  src/app/calculatorApp.cpp \
+	  src/calculator/calculator.cpp \
+	  src/calculator/lexer.cpp \
+	  src/calculator/parser.cpp \
+	  src/calculator/evaluate.cpp
+
+OUT = bin/app 
 
 all: 
 	$(CXX) $(CXXFLAGS) $(SRC) -o $(OUT) $(LIBRARY) $(INCLUDES) 
