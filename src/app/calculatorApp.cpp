@@ -102,16 +102,23 @@ void CalculatorApp::draw() {
     EndDrawing();
 }
 
-void CalculatorApp::run() {
-    InitWindow(width, height, title.c_str());
-    SetTargetFPS(fps);
-    t = std::thread(&CalculatorApp::inputChecker, this);
+void CalculatorApp::cli_newline() {
+    std::cout << "calc> ";
+}
 
-    while (!WindowShouldClose()) {
-        if (calculateFlag) {
-            calculateFlag = false;
-            update(); // calculates equation and updates answer
-        }
-        draw();
+void CalculatorApp::processInput() {
+    
+}
+
+void CalculatorApp::run() {
+
+    cli_newline();
+    while (true) {
+        char c;
+        std::cin >> c;
+        if (c == '\n') {
+            processInput();
+            cli_newline();
+        } else input += c;
     }
 }

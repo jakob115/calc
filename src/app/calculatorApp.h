@@ -32,4 +32,6 @@ class CalculatorApp {
     void inputChecker();
     void update();
     void draw();
+    void cli_newline();
+    void processInput();
 };
