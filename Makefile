@@ -1,5 +1,5 @@
 CXX = g++ 
-CXXFLAGS = -std=c++20 -Wall 
+CXXFLAGS = -std=c++20 -Wall -g -O0 
 
 INCLUDES = -Iinclude -Isrc/app -Isrc/calculator
 LIBRARY = -lraylib -lm -lpthread -ldl -lX11 
