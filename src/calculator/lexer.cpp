@@ -42,24 +42,45 @@ std::vector<std::string> Lexer::toElements(const std::string &equation) {
 }
 
 std::vector<Token> Lexer::toTokens(const std::vector<std::string> &equation_v) {
+
+    typedef struct {
+        std::string op;
+        TokenType tt;
+    } DispatchEntry;
+
+    const DispatchEntry tokenMap[] = {
+        {"(",    tt_obr },
+        {")",    tt_cbr },
+        {"+",    tt_add },
+        {"-",    tt_sub },
+        {"*",    tt_mul },
+        {"/",    tt_dev },
+        {"^",    tt_pow },
+        {"sqrt", tt_sqrt},
+        {"ln",   tt_ln  },
+        {"log",  tt_log },
+        {"log_", tt_logb},
+        {"sin",  tt_sin },
+        {"cos",  tt_cos },
+        {"tan",  tt_tan },
+    };
+
     std::vector<Token> tokenEquation_v;
     for (const std::string &e : equation_v) {
-        if ((int)e.size() >= 1 && isDigit(e[0])) tokenEquation_v.push_back(Token(tt_num, std::stod(e)));
-        else if (e == "(") tokenEquation_v.push_back(Token(tt_obr));
-        else if (e == ")") tokenEquation_v.push_back(Token(tt_cbr));
-        else if (e == "+") tokenEquation_v.push_back(Token(tt_add));
-        else if (e == "-") tokenEquation_v.push_back(Token(tt_sub));
-        else if (e == "*") tokenEquation_v.push_back(Token(tt_mul));
-        else if (e == "/") tokenEquation_v.push_back(Token(tt_dev));
-        else if (e == "^") tokenEquation_v.push_back(Token(tt_pow));
-        else if (e == "sqrt") tokenEquation_v.push_back(Token(tt_sqrt));
-        else if (e == "ln") tokenEquation_v.push_back(Token(tt_ln));
-        else if (e == "log") tokenEquation_v.push_back(Token(tt_log));
-        else if (e == "log_") tokenEquation_v.push_back(Token(tt_logb));
-        else if (e == "sin") tokenEquation_v.push_back(Token(tt_sin));
-        else if (e == "cos") tokenEquation_v.push_back(Token(tt_cos));
-        else if (e == "tan") tokenEquation_v.push_back(Token(tt_tan));
-        else tokenEquation_v.push_back(Token(tt_invalid));
+        if (!e.empty() && isDigit(e[0])) {
+            tokenEquation_v.emplace_back(tt_num, std::stod(e));
+        } else {
+            bool found = false;
+            for (const DispatchEntry &entry : tokenMap) {
+                if (e == entry.op) {
+                    tokenEquation_v.emplace_back(entry.tt);
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found) tokenEquation_v.emplace_back(tt_invalid);
+        }
     }
 
     convNegNum(tokenEquation_v);
