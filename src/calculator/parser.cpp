@@ -170,9 +170,9 @@ void Parser::buildNode(std::stack<TokenType> &o_st, std::stack<Node *> &n_st) {
 int Parser::opPrec(TokenType op) {
     if (op == tt_add || op == tt_sub) return 1;
     else if (op == tt_mul || op == tt_dev) return 2;
-    else if (op == tt_pow) return 3;
+    else if (op == tt_neg) return 3;
+    else if (op == tt_pow) return 4;
     else if (isAdvOp(op)) return 100;
-    else if (op == tt_neg) return 101;
     else return -1;
 }
 bool Parser::isOp(TokenType op) {
