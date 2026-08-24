@@ -23,18 +23,14 @@ Use:
 
 # TODO:
 
-## CLI:
-- everything
-
 ## app:
-- save function
 - variable impelementation
 
 ## calculator:
 - variable impelementation
-- exponent of a negative number will do: -3^12 -> (-3)^12 instead of -(3^12)
 - make "token.h" and "node.h" not be global
 - change "node.h" to be "ast.h" and make it remove itself with unique_ptr
+- issue with powers
 
 ## Other
 - Makefile
