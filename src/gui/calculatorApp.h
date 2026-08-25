@@ -18,7 +18,7 @@ class CalculatorApp {
     std::string title = "Calculator";
     int fps = 60;
     int fontSize = 20;
-    std::string saveFileName = "calc_history.txt";
+    std::string saveFileName = "data/history.txt";
 
     std::string input = "";
     std::string answer = "";

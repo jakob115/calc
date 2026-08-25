@@ -11,7 +11,7 @@ class CalculatorApp {
 
   private:
 
-    std::string saveFileName = "calc_history.txt";
+    std::string saveFileName = "data/history.txt";
 
     std::string input = "";
     std::string answer = "";
