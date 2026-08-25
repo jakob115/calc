@@ -21,6 +21,7 @@ class Parser {
     bool isBinaryOp(TokenType op);
     int opPrec(std::string op);
     int opPrec(TokenType tt);
+    void toString(TokenType op);
 
   public:
     Node *parse(const std::vector<Token> &equation_v);

@@ -5,6 +5,7 @@
 
 enum TokenType {
     tt_num,
+    tt_id,
     tt_neg,
     tt_obr,
     tt_cbr,
@@ -20,7 +21,6 @@ enum TokenType {
     tt_sin,
     tt_cos,
     tt_tan,
-    tt_var,
 
     tt_invalid
 };
@@ -28,27 +28,17 @@ enum TokenType {
 struct Token {
     TokenType type = tt_invalid;
     std::optional<double> number = std::nullopt;
-    std::optional<std::string> variable = std::nullopt;
+    std::optional<std::string> identificator = std::nullopt;
 
-    Token(TokenType tt, double n) {
-        type = tt;
+    Token(double n) {
+        type = tt_num;
         number = n;
     }
-    Token(TokenType tt, std::string var) {
-        type = tt;
-        variable = var;
+    Token(std::string id) {
+        type = tt_id;
+        identificator = id;
     }
     Token(TokenType tt) {
         type = tt;
-    }
-
-    Token makeNum(double n) {
-        return Token(tt_num, n);
-    }
-    Token makeVar(std::string v) {
-        return Token(tt_var, v);
-    }
-    Token makeToken(TokenType t) {
-        return Token(t);
     }
 };

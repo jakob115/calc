@@ -7,10 +7,10 @@ INCLUDES_GUI = -Iinclude -Isrc/gui -Isrc/calculator
 LIBRARY_CLI = -lm -ldl -lX11 
 LIBRARY_GUI = -lraylib -lm -lpthread -ldl -lX11 
 
-CALC_SRC = src/calculator/calculator.cpp \
-		   src/calculator/lexer.cpp \
-		   src/calculator/parser.cpp \
-		   src/calculator/evaluate.cpp
+CALC_SRC = src/core/calculator.cpp \
+		   src/core/lexer.cpp \
+		   src/core/parser.cpp \
+		   src/core/evaluate.cpp
 
 SRC_CLI = src/cli/main.cpp \
 	  src/cli/calculatorApp.cpp \
@@ -23,6 +23,9 @@ SRC_GUI = src/gui/main.cpp \
 OUT_CLI = bin/app_cli 
 OUT_GUI = bin/app_gui
 
+all:
+	$(CXX) $(CXXFLAGS) $(SRC_CLI) -o $(OUT_CLI) $(LIBRARY_CLI) $(INCLUDES_CLI) 
+	$(CXX) $(CXXFLAGS) $(SRC_GUI) -o $(OUT_GUI) $(LIBRARY_GUI) $(INCLUDES_GUI) 
 cli:
 	$(CXX) $(CXXFLAGS) $(SRC_CLI) -o $(OUT_CLI) $(LIBRARY_CLI) $(INCLUDES_CLI) 
 gui:

@@ -1,5 +1,5 @@
 #include "calculatorApp.h"
-#include "../calculator/calculator.h"
+#include "../core/calculator.h"
 
 #include <iostream>
 #include <string>
@@ -33,6 +33,8 @@ void CalculatorApp::solve() {
     } else {
         answer = std::to_string(ansDouble);
     }
+
+    input = "";
 }
 
 void CalculatorApp::displayAnswer() const {

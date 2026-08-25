@@ -4,3 +4,5 @@ Equation: 123+123-123 | Result: 123
 Equation: 123-123 | Result: 0
 Equation: 123-111 | Result: 12
 Equation: 2*2 | Result: 4
+Equation: 123+123 | Result: 246
+Equation: log_8(10) | Result: 0.903090

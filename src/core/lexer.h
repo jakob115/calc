@@ -19,7 +19,8 @@ class Lexer {
     bool isOp(std::string op);
     bool isAdvOp(TokenType tt);
     bool isAdvOp(std::string op);
-    bool isVar(std::string var);
+    bool isVar(const std::string &var);
+    bool isAlphabetical(char c);
     std::string getNumber(int &i, const std::string &equation);
 
   public:

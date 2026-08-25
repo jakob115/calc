@@ -19,6 +19,9 @@ void Calculator::calculate() {
     Evaluator evaluator;
 
     std::vector<Token> tokens = lexer.tokenize(equation);
+    std::cout << "tokens done\n";
     Node *tree = parser.parse(tokens);
+    std::cout << "parsing done\n";
     result = evaluator.evaluate(tree);
+    std::cout << "evaluating done\n";
 }

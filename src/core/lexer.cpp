@@ -5,6 +5,10 @@
 #include <vector>
 
 std::vector<Token> Lexer::tokenize(const std::string &equation) {
+    std::vector<std::string> eq = toElements(equation);
+    for (std::string s : eq) {
+        std::cout << s << "   ";
+    }
     return toTokens(toElements(equation));
 }
 
@@ -49,6 +53,8 @@ std::vector<Token> Lexer::toTokens(const std::vector<std::string> &equation_v) {
     } DispatchEntry;
 
     const DispatchEntry tokenMap[] = {
+        {"e",    tt_id  },
+        {"pi",   tt_id  },
         {"(",    tt_obr },
         {")",    tt_cbr },
         {"+",    tt_add },
@@ -68,18 +74,25 @@ std::vector<Token> Lexer::toTokens(const std::vector<std::string> &equation_v) {
     std::vector<Token> tokenEquation_v;
     for (const std::string &e : equation_v) {
         if (!e.empty() && isDigit(e[0])) {
-            tokenEquation_v.emplace_back(tt_num, std::stod(e));
+            tokenEquation_v.emplace_back(std::stod(e));
         } else {
             bool found = false;
             for (const DispatchEntry &entry : tokenMap) {
                 if (e == entry.op) {
-                    tokenEquation_v.emplace_back(entry.tt);
+                    tokenEquation_v.emplace_back(
+                        entry.tt == tt_id ? Token(entry.op) : Token(entry.tt));
                     found = true;
                     break;
                 }
             }
 
-            if (!found) tokenEquation_v.emplace_back(tt_invalid);
+            if (!found) {
+                if (!e.empty() && isVar(e)) {
+                    tokenEquation_v.emplace_back(e);
+                } else {
+                    tokenEquation_v.emplace_back(tt_invalid);
+                }
+            }
         }
     }
 
@@ -94,7 +107,7 @@ void Lexer::convNegNum(std::vector<Token> &equation_v) {
             e.type = tt_neg;
             expectsNum = true;
 
-        } else if (e.type == tt_num || e.type == tt_cbr || e.type == tt_var) {
+        } else if (e.type == tt_num || e.type == tt_cbr || e.type == tt_id) {
             expectsNum = false;
 
         } else if (isOp(e.type) || e.type == tt_obr || isAdvOp(e.type)) {
@@ -135,4 +148,17 @@ std::string Lexer::getNumber(int &i, const std::string &equation) {
 
     return num;
 }
-bool Lexer::isVar(std::string str) { return false; }
+bool Lexer::isVar(const std::string &str) { 
+    bool first = true;
+    for (char c : str) {
+        if (first && !isAlphabetical(c)) return false;
+        first = false;
+
+        if (!isAlphabetical(c) && !isDigit(c)) return false;
+    }
+    return true;
+}
+
+bool Lexer::isAlphabetical(char c) {
+    return std::isalpha(static_cast<unsigned char>(c));
+}

@@ -14,7 +14,7 @@ class Evaluator {
     // Util functions
     bool isUnaryOp(TokenType op);
     bool isBinaryOp(TokenType op);
-    double getVar(std::string var); // NOT DONE
+    double getId(const std::string &id);
 
   public:
     double evaluate(Node *node);

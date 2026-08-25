@@ -2,6 +2,8 @@
 
 #include "node.h"
 #include "token.h"
+#include "token.h"
+#include "symbolTable.h"
 
 #include <cmath>
 #include <iostream>
@@ -11,8 +13,8 @@ double Evaluator::evaluate(Node *node) {
 }
 
 double Evaluator::evaluateTree(Node *node) {
-    if (node->left == nullptr && node->right == nullptr) {            // is leaf
-        if (node->t.type == tt_var) return getVar(*node->t.variable); // get value from variable
+    if (node->left == nullptr && node->right == nullptr) {                // is leaf
+        if (node->t.type == tt_id) return getId(*node->t.identificator); // get value from id
         else if (node->t.type == tt_num) return *node->t.number;
         else {
             std::cout << "Error: Leaf not Var or Num\n";
@@ -64,4 +66,7 @@ bool Evaluator::isUnaryOp(TokenType op) {
 bool Evaluator::isBinaryOp(TokenType op) {
     return op == tt_add || op == tt_sub || op == tt_mul || op == tt_dev || op == tt_pow || op == tt_logb;
 }
-double Evaluator::getVar(std::string var) { return NAN; }
+double Evaluator::getId(const std::string &id) { 
+    SymbolTable s;
+    return s.get(id);
+}

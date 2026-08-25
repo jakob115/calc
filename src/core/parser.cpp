@@ -3,16 +3,14 @@
 #include "node.h"
 #include "token.h"
 
-#include <iostream>
 #include <stack>
 #include <vector>
-
+#include <stdexcept>
 
 
 Node *Parser::parse(const std::vector<Token> &equation_v) {
     if (!isValid(equation_v)) {
-        std::cerr << "Error: Equation not valid\n";
-        return nullptr;
+        throw std::runtime_error("invalid equation");
     }
     return buildExpressionTree(equation_v);
 }
@@ -56,7 +54,7 @@ bool Parser::isValid(const std::vector<Token> &equation_v) {
             if (expectsOpenBracket) return false;
             if (expectsNumThenOpenBracket) return false;
 
-        } else if (e.type == tt_num || e.type == tt_var) {
+        } else if (e.type == tt_num || e.type == tt_id) {
             if (expectsOp) return false;
             expectsOp = true;
             expectsNum = false;
@@ -117,10 +115,9 @@ Node *Parser::buildExpressionTree(const std::vector<Token> &equation_v) {
             }
             o_st.push(e.type);
 
-        } else if (e.type == tt_num || e.type == tt_var) {
+        } else if (e.type == tt_num || e.type == tt_id) {
             Node *newNode = new Node(e);
             n_st.push(newNode);
-
         } else if (isAdvOp(e.type) || e.type == tt_neg) {
             o_st.push(e.type);
 
@@ -158,8 +155,7 @@ void Parser::buildNode(std::stack<TokenType> &o_st, std::stack<Node *> &n_st) {
         newNode->left = left;
         newNode->right = right;
     } else {
-        std::cerr << "Error: Operator not Unary or Binary.\n";
-        return;
+        throw std::runtime_error("Operator not Unary or Binary: " /*+ toString(op)*/);
     }
 
     n_st.push(newNode);
