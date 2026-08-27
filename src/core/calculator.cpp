@@ -16,7 +16,7 @@ void Calculator::calculate() {
 
     Lexer lexer;
     Parser parser;
-    Evaluator evaluator;
+    Evaluator evaluator(symbolTable);
 
     std::vector<Token> tokens = lexer.tokenize(equation);
     std::cout << "tokens done\n";

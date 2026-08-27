@@ -24,13 +24,14 @@ Use:
 # TODO:
 
 ## app:
-- variable impelementation
+- variable impelementation for gui
+- cli and gui error catching
+- gui lookthtought
 
 ## calculator:
-- variable impelementation
 - make "token.h" and "node.h" not be global
 - change "node.h" to be "ast.h" and make it remove itself with unique_ptr
-- issue with powers
+- utils file
 
 ## Other
 - Makefile

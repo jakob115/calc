@@ -1,9 +1,9 @@
 #include "evaluate.h"
 
 #include "node.h"
-#include "token.h"
-#include "token.h"
 #include "symbolTable.h"
+#include "token.h"
+#include "utils.h"
 
 #include <cmath>
 #include <iostream>
@@ -13,18 +13,21 @@ double Evaluator::evaluate(Node *node) {
 }
 
 double Evaluator::evaluateTree(Node *node) {
-    if (node->left == nullptr && node->right == nullptr) {                // is leaf
-        if (node->t.type == tt_id) return getId(*node->t.identificator); // get value from id
+    if (node->left == nullptr && node->right == nullptr) {                         // is leaf
+        if (node->t.type == tt_id) return symbolTable.get(*node->t.identificator); // get val from id
         else if (node->t.type == tt_num) return *node->t.number;
-        else {
-            std::cout << "Error: Leaf not Var or Num\n";
-            return NAN;
-        }
+        else throw std::runtime_error("Leaf not Var or Num" + toString(node->t.type));
     }
     if (isUnaryOp(node->t.type)) { // unary node
         return solve(node->t.type, evaluateTree(node->left));
-    } else { // binary node
+    } else if (isBinaryOp(node->t.type)) { // binary node
         return solve(node->t.type, evaluateTree(node->left), evaluateTree(node->right));
+    } else if (node->t.type == tt_assign) {
+        double exp = evaluateTree(node->right);
+        symbolTable.set(node->left->t.identificator.value(), exp);
+        return exp;
+    } else {
+        throw std::runtime_error("Node not Unary, Binary or variable assignment" + toString(node->t.type));
     }
 }
 
@@ -65,8 +68,4 @@ bool Evaluator::isUnaryOp(TokenType op) {
 }
 bool Evaluator::isBinaryOp(TokenType op) {
     return op == tt_add || op == tt_sub || op == tt_mul || op == tt_dev || op == tt_pow || op == tt_logb;
-}
-double Evaluator::getId(const std::string &id) { 
-    SymbolTable s;
-    return s.get(id);
 }

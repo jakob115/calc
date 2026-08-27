@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../core/symbolTable.h"
+
 #include <mutex>
 #include <raylib.h>
 #include <string>
@@ -13,6 +15,8 @@ class CalculatorApp {
     void run();
 
   private:
+    SymbolTable symbolTable;
+
     int width;
     int height;
     std::string title = "Calculator";

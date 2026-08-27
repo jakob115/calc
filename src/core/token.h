@@ -22,6 +22,8 @@ enum TokenType {
     tt_cos,
     tt_tan,
 
+    tt_assign, // variable assignment
+
     tt_invalid
 };
 

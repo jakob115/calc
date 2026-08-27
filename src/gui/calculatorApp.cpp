@@ -62,7 +62,7 @@ void CalculatorApp::inputChecker() {
 }
 
 void CalculatorApp::update() {
-    Calculator calc;
+    Calculator calc(symbolTable);
 
     calc.giveEquation(input);
     calc.calculate();

@@ -10,7 +10,8 @@ LIBRARY_GUI = -lraylib -lm -lpthread -ldl -lX11
 CALC_SRC = src/core/calculator.cpp \
 		   src/core/lexer.cpp \
 		   src/core/parser.cpp \
-		   src/core/evaluate.cpp
+		   src/core/evaluate.cpp \
+		   src/core/utils.cpp
 
 SRC_CLI = src/cli/main.cpp \
 	  src/cli/calculatorApp.cpp \

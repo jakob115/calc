@@ -53,22 +53,23 @@ std::vector<Token> Lexer::toTokens(const std::vector<std::string> &equation_v) {
     } DispatchEntry;
 
     const DispatchEntry tokenMap[] = {
-        {"e",    tt_id  },
-        {"pi",   tt_id  },
-        {"(",    tt_obr },
-        {")",    tt_cbr },
-        {"+",    tt_add },
-        {"-",    tt_sub },
-        {"*",    tt_mul },
-        {"/",    tt_dev },
-        {"^",    tt_pow },
-        {"sqrt", tt_sqrt},
-        {"ln",   tt_ln  },
-        {"log",  tt_log },
-        {"log_", tt_logb},
-        {"sin",  tt_sin },
-        {"cos",  tt_cos },
-        {"tan",  tt_tan },
+        {"e",    tt_id    },
+        {"pi",   tt_id    },
+        {"(",    tt_obr   },
+        {")",    tt_cbr   },
+        {"+",    tt_add   },
+        {"-",    tt_sub   },
+        {"*",    tt_mul   },
+        {"/",    tt_dev   },
+        {"^",    tt_pow   },
+        {"sqrt", tt_sqrt  },
+        {"ln",   tt_ln    },
+        {"log",  tt_log   },
+        {"log_", tt_logb  },
+        {"sin",  tt_sin   },
+        {"cos",  tt_cos   },
+        {"tan",  tt_tan   },
+        {"=",    tt_assign}
     };
 
     std::vector<Token> tokenEquation_v;
@@ -148,7 +149,7 @@ std::string Lexer::getNumber(int &i, const std::string &equation) {
 
     return num;
 }
-bool Lexer::isVar(const std::string &str) { 
+bool Lexer::isVar(const std::string &str) {
     bool first = true;
     for (char c : str) {
         if (first && !isAlphabetical(c)) return false;

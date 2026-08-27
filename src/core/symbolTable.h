@@ -2,6 +2,7 @@
 
 #include <unordered_map>
 #include <string>
+#include <vector>
 #include <stdexcept>
 
 struct SymbolEntry {
@@ -28,6 +29,14 @@ class SymbolTable {
                 throw std::runtime_error("cannot reassign const: " + id);
             }
             table[id] = {val, false};
+        }
+
+        std::vector<std::pair<std::string, SymbolEntry>> getAll() const {
+            std::vector<std::pair<std::string, SymbolEntry>> table_v;
+            for (const auto &[id, entry] : table) {
+                table_v.emplace_back(id, entry);
+            }
+            return table_v;
         }
 
     private:
