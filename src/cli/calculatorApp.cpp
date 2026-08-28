@@ -2,9 +2,11 @@
 #include "../core/calculator.h"
 
 #include <iostream>
+#include <fstream>
 #include <string>
 
 void CalculatorApp::run() {
+    readySave();
     cli_newline();
     while (true) {
         char c;
@@ -15,6 +17,7 @@ void CalculatorApp::run() {
             } else {
                 solve();
                 displayAnswer();
+                save();
             }
             input = "";
             cli_newline();
@@ -38,6 +41,17 @@ void CalculatorApp::solve() {
     } else {
         answer = std::to_string(ansDouble);
     }
+}
+
+void CalculatorApp::readySave() const {
+    std::ofstream hist(saveFileName, std::ios::trunc);
+    hist.close();
+}
+
+void CalculatorApp::save() const {
+    std::ofstream hist(saveFileName, std::ios::app);
+    hist << input << " (ans) " << answer << "\n";
+    hist.close();
 }
 
 void CalculatorApp::displayAnswer() const {

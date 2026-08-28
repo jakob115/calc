@@ -27,4 +27,6 @@ class CalculatorApp {
     void printVariables(const std::vector<std::pair<std::string, SymbolEntry>> &table_v);
 
     void solve();
+    void save() const;
+    void readySave() const;
 };
