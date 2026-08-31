@@ -5,10 +5,6 @@
 #include <vector>
 
 std::vector<Token> Lexer::tokenize(const std::string &equation) {
-    std::vector<std::string> eq = toElements(equation);
-    for (std::string s : eq) {
-        std::cout << s << "   ";
-    }
     return toTokens(toElements(equation));
 }
 

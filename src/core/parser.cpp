@@ -2,6 +2,7 @@
 
 #include "node.h"
 #include "token.h"
+#include "utils.h"
 
 #include <stack>
 #include <stdexcept>
@@ -172,7 +173,7 @@ void Parser::buildNode(std::stack<TokenType> &o_st, std::stack<Node *> &n_st) {
             newNode->left = left;
             newNode->right = right;
         } else {
-            throw std::runtime_error("Operator not Unary or Binary: " /*+ toString(op)*/);
+            throw std::runtime_error("Operator not Unary or Binary: " + toString(op));
         }
     } else {                 // right associative
         if (isUnaryOp(op)) { // 1 child
@@ -188,12 +189,20 @@ void Parser::buildNode(std::stack<TokenType> &o_st, std::stack<Node *> &n_st) {
             newNode->left = left;
             newNode->right = right;
         } else {
-            throw std::runtime_error("Operator not Unary or Binary: " /*+ toString(op)*/);
+            throw std::runtime_error("Operator not Unary or Binary: " + toString(op));
         }
     }
 
     n_st.push(newNode);
 }
+
+void Parser::freeTree(Node *node) {
+    if (!node) return;
+    freeTree(node->left);
+    freeTree(node->right);
+    delete node;
+}
+
 
 /*
  * Util functions
