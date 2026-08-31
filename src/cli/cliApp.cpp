@@ -1,27 +1,35 @@
-#include "calculatorApp.h"
+#include "cliApp.h"
 #include "../core/calculator.h"
 
 #include <fstream>
 #include <iostream>
 #include <string>
 
-void CalculatorApp::run() {
+void CliApp::run() {
     readySave();
     cli_newline();
-    while (true) {
+    bool run = true;
+    while (run) {
         char c;
         std::cin.get(c);
         if (c == '\n') {
-            if (input == "showVar") {
+            if (input == "quit" || input == "exit") {
+                run = false;
+                continue;
+            } else if (input == "showVar") {
                 printVariables(symbolTable.getAll());
             } else {
-                solve();
-                displayAnswer();
-                save();
+                try {
+                    solve();
+                    displayAnswer();
+                    save();
+                } catch (const std::runtime_error &e) {
+                    std::cout << "Error: " << e.what() << std::endl;
+                }
             }
             input = "";
             cli_newline();
-        } else if (c == 0x1b) {
+        } else if (c == 0x1b) { // doesnt work
             std::cin.get(c);
             if (c == '[' || c == 'O') {
                 std::cin.get(c);
@@ -41,11 +49,11 @@ void CalculatorApp::run() {
     }
 }
 
-void CalculatorApp::cli_newline() const {
+void CliApp::cli_newline() const {
     std::cout << "calc> ";
 }
 
-void CalculatorApp::solve() {
+void CliApp::solve() {
     Calculator calc(symbolTable);
 
     calc.giveEquation(input);
@@ -59,22 +67,22 @@ void CalculatorApp::solve() {
     }
 }
 
-void CalculatorApp::readySave() const {
+void CliApp::readySave() const {
     std::ofstream hist(saveFileName, std::ios::trunc);
     hist.close();
 }
 
-void CalculatorApp::save() const {
+void CliApp::save() const {
     std::ofstream hist(saveFileName, std::ios::app);
     hist << input << " (ans) " << answer << "\n";
     hist.close();
 }
 
-void CalculatorApp::displayAnswer() const {
+void CliApp::displayAnswer() const {
     std::cout << answer << '\n';
 }
 
-void CalculatorApp::printVariables(const std::vector<std::pair<std::string, SymbolEntry>> &table_v) {
+void CliApp::printVariables(const std::vector<std::pair<std::string, SymbolEntry>> &table_v) {
     for (const auto &[id, entry] : table_v) {
         std::cout << id << " = " << entry.value << " (const) " << (entry.isConst == true ? "true" : "false") << "\n";
     }

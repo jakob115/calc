@@ -8,7 +8,7 @@
 #include <thread>
 #include <vector>
 
-class CalculatorApp {
+class CliApp {
   public:
     void run();
 

@@ -1,6 +1,6 @@
-#include "calculatorApp.h"
+#include "guiApp.h"
 
 int main() {
-    CalculatorApp app;
+    GuiApp app;
     app.run();
 }

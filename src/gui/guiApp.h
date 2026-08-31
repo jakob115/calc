@@ -7,10 +7,10 @@
 #include <string>
 #include <thread>
 
-class CalculatorApp {
+class GuiApp {
   public:
-    CalculatorApp();
-    ~CalculatorApp();
+    GuiApp();
+    ~GuiApp();
 
     void run();
 

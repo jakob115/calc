@@ -1,4 +1,4 @@
-#include "calculatorApp.h"
+#include "guiApp.h"
 #include "../core/calculator.h"
 
 #include <chrono>
@@ -8,7 +8,7 @@
 #include <string>
 #include <thread>
 
-CalculatorApp::CalculatorApp() {
+GuiApp::GuiApp() {
     width = 600;
     height = 400;
     ansRect.width = (float)width;
@@ -19,12 +19,12 @@ CalculatorApp::CalculatorApp() {
     calculateFlag = false;
 }
 
-CalculatorApp::~CalculatorApp() {
+GuiApp::~GuiApp() {
     CloseWindow();
     if (t.joinable()) t.join();
 }
 
-void CalculatorApp::inputChecker() {
+void GuiApp::inputChecker() {
     while (!WindowShouldClose()) {
         int key = GetCharPressed();
 
@@ -61,7 +61,7 @@ void CalculatorApp::inputChecker() {
     }
 }
 
-void CalculatorApp::update() {
+void GuiApp::update() {
     Calculator calc(symbolTable);
 
     calc.giveEquation(input);
@@ -84,7 +84,7 @@ void CalculatorApp::update() {
     input = "";
 }
 
-void CalculatorApp::draw() {
+void GuiApp::draw() {
     // Set text parameters
     int equationWidth = MeasureText(input.c_str(), fontSize);
     int answerWidth = MeasureText(answer.c_str(), fontSize);
@@ -102,10 +102,10 @@ void CalculatorApp::draw() {
     EndDrawing();
 }
 
-void CalculatorApp::run() {
+void GuiApp::run() {
     InitWindow(width, height, title.c_str());
     SetTargetFPS(fps);
-    t = std::thread(&CalculatorApp::inputChecker, this);
+    t = std::thread(&GuiApp::inputChecker, this);
 
     while (!WindowShouldClose()) {
         if (calculateFlag) {
