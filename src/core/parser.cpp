@@ -124,7 +124,9 @@ Node *Parser::buildExpressionTree(const std::vector<Token> &equation_v) {
 
         } else if (isOp(e.type)) {
             while (!o_st.empty() && (isOp(o_st.top()) || isAdvOp(o_st.top()) || o_st.top() == tt_neg) &&
-                   (opPrec(e.type) <= opPrec(o_st.top()))) {
+                   (isRightAssociative(e.type)
+                        ? opPrec(e.type) <= opPrec(o_st.top()) // right associative is strict
+                        : opPrec(e.type) <= opPrec(o_st.top()))) {
                 buildNode(o_st, n_st);
             }
             o_st.push(e.type);
@@ -156,26 +158,46 @@ void Parser::buildNode(std::stack<TokenType> &o_st, std::stack<Node *> &n_st) {
     o_st.pop();
     Node *newNode = new Node(op);
 
-    if (isUnaryOp(op)) { // 1 child
-        Node *left = n_st.top();
-        n_st.pop();
-        newNode->left = left;
-    } else if (isBinaryOp(op)) { // 2 children
-        Node *right = n_st.top();
-        n_st.pop();
-        Node *left = n_st.top();
-        n_st.pop();
+    if (!isRightAssociative(op)) { // left associative
+        if (isUnaryOp(op)) {       // 1 child
+            Node *left = n_st.top();
+            n_st.pop();
+            newNode->left = left;
+        } else if (isBinaryOp(op)) { // 2 children
+            Node *right = n_st.top();
+            n_st.pop();
+            Node *left = n_st.top();
+            n_st.pop();
 
-        newNode->left = left;
-        newNode->right = right;
-    } else {
-        throw std::runtime_error("Operator not Unary or Binary: " /*+ toString(op)*/);
+            newNode->left = left;
+            newNode->right = right;
+        } else {
+            throw std::runtime_error("Operator not Unary or Binary: " /*+ toString(op)*/);
+        }
+    } else {                 // right associative
+        if (isUnaryOp(op)) { // 1 child
+            Node *right = n_st.top();
+            n_st.pop();
+            newNode->right = right;
+        } else if (isBinaryOp(op)) { // 2 children
+            Node *right = n_st.top();
+            n_st.pop();
+            Node *left = n_st.top();
+            n_st.pop();
+
+            newNode->left = left;
+            newNode->right = right;
+        } else {
+            throw std::runtime_error("Operator not Unary or Binary: " /*+ toString(op)*/);
+        }
     }
 
     n_st.push(newNode);
 }
 
-// Util functions
+/*
+ * Util functions
+ */
 
 int Parser::opPrec(TokenType op) {
     if (op == tt_assign) return 0;
@@ -197,4 +219,7 @@ bool Parser::isUnaryOp(TokenType op) {
 }
 bool Parser::isBinaryOp(TokenType op) {
     return op == tt_add || op == tt_sub || op == tt_mul || op == tt_dev || op == tt_pow || op == tt_logb || op == tt_assign;
+}
+bool Parser::isRightAssociative(TokenType op) {
+    return op == tt_pow;
 }

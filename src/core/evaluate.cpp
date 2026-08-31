@@ -41,7 +41,7 @@ double Evaluator::solve(TokenType op, double n1, double n2) {
             std::cerr << "Error: Division by 0\n";
             return NAN;
         } else return n1 / n2;
-    else if (op == tt_pow) return std::pow(n2, n1);
+    else if (op == tt_pow) return std::pow(n1, n2);
     else if (op == tt_logb)
         if (n2 == 1.0f) {
             std::cerr << "Error: Division by 0\n";

@@ -1,8 +1,8 @@
 #include "calculatorApp.h"
 #include "../core/calculator.h"
 
-#include <iostream>
 #include <fstream>
+#include <iostream>
 #include <string>
 
 void CalculatorApp::run() {
@@ -21,6 +21,22 @@ void CalculatorApp::run() {
             }
             input = "";
             cli_newline();
+        } else if (c == 0x1b) {
+            std::cin.get(c);
+            if (c == '[' || c == 'O') {
+                std::cin.get(c);
+                if (c == 'A') {
+                    // getPrevInput();
+                    std::cout << "down";
+                } else if (c == 'B') {
+                    // getNextInput();
+                    std::cout << "down";
+                } else if (c == 'C') {
+                    continue;
+                } else if (c == 'D') {
+                    continue;
+                }
+            }
         } else input += c;
     }
 }

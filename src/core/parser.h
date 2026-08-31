@@ -22,6 +22,7 @@ class Parser {
     int opPrec(std::string op);
     int opPrec(TokenType tt);
     void toString(TokenType op);
+    bool isRightAssociative(TokenType op);
 
   public:
     Node *parse(const std::vector<Token> &equation_v);
